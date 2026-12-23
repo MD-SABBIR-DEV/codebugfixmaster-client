@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 export default function ProtectedRoute({ role, children }) {
-  const { user, loading, logout } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -18,15 +18,5 @@ export default function ProtectedRoute({ role, children }) {
   if (loading || user?.role !== role)
     return <p className="p-6 animate-pulse">Loading...</p>;
 
-  return (
-    <>
-      <header className="flex justify-between p-4 bg-card">
-        <span>
-          {user.name} ({user.role})
-        </span>
-        <button onClick={logout}>Logout</button>
-      </header>
-      {children}
-    </>
-  );
+  return children;
 }
