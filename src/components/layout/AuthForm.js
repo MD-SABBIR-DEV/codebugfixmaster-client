@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import GoogleButton from "./GoogleButton";
 
 const input = "w-full rounded-lg border border-gray-500/40 bg-transparent p-3";
 
@@ -28,6 +29,15 @@ export default function AuthForm({ mode }) {
     } catch (err) {
       setError(err.message);
       setBusy(false);
+    }
+  }
+  async function handleGoogle(credential) {
+    try {
+      const user = await signIn("google", { credential });
+      const safe = redirect && /^\/(?![/\\])/.test(redirect);
+      router.replace(safe ? redirect : `/dashboard/${user.role}`);
+    } catch (err) {
+      setError(err.message);
     }
   }
 
@@ -71,6 +81,7 @@ export default function AuthForm({ mode }) {
         >
           {busy ? "Please wait..." : isRegister ? "Register" : "Login"}
         </button>
+        <GoogleButton onCredential={handleGoogle} />
         <Link
           href={isRegister ? "/login" : "/register"}
           className="block text-center text-mint"
