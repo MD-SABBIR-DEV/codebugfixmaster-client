@@ -1,9 +1,10 @@
 import ProtectedRoute from "@/components/layout/ProtectedRoute";
+import MentorDashboard from "@/components/dashboard/MentorDashboard";
 
 export default function Page() {
   return (
     <ProtectedRoute role="mentor">
-      <main className="p-6">mentor dashboard</main>
+      <MentorDashboard />
     </ProtectedRoute>
   );
 }
