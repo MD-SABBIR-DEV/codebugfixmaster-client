@@ -1,5 +1,6 @@
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata = { title: "CodeBugFixMaster" };
 
@@ -8,7 +9,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark">
-          {children}
+         <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
       </body>
     </html>

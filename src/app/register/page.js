@@ -1,3 +1,10 @@
+import { Suspense } from "react";
+import AuthForm from "@/components/layout/AuthForm";
+
 export default function Page() {
-  return <main className="p-6">register</main>;
+  return (
+    <Suspense>
+      <AuthForm mode="register" />
+    </Suspense>
+  );
 }

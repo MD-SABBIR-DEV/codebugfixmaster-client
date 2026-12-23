@@ -1,3 +1,9 @@
+import ProtectedRoute from "@/components/layout/ProtectedRoute";
+
 export default function Page() {
-  return <main className="p-6">dashboard/admin</main>;
+  return (
+    <ProtectedRoute role="admin">
+      <main className="p-6">admin dashboard</main>
+    </ProtectedRoute>
+  );
 }
