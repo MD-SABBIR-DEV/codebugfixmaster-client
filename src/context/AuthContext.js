@@ -10,7 +10,10 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api("/auth/me").then(setUser).catch(() => setUser(null)).finally(() => setLoading(false));
+    api("/auth/me")
+      .then(setUser)
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false));
   }, []);
 
   async function signIn(mode, body) {
@@ -19,8 +22,12 @@ export function AuthProvider({ children }) {
     return data;
   }
   async function logout() {
-    await api("/auth/logout", { method: "POST" });
-    setUser(null);
+    try {
+      await api("/auth/logout", { method: "POST" });
+      setUser(null);
+    } catch (err) {
+      alert(err.message);
+    }
   }
 
   return (

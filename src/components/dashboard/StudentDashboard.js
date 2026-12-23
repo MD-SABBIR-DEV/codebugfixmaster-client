@@ -40,6 +40,20 @@ function Bookings() {
       await api(`/bookings/${id}/cancel`, { method: "PATCH" });
       reload();
     });
+  const remove = (id) =>
+    act(async () => {
+      if (!window.confirm("Delete করবে?")) return;
+      await api(`/bookings/${id}`, { method: "DELETE" });
+      reload();
+    });
+  const edit = (e, id) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.currentTarget));
+    act(async () => {
+      await api(`/bookings/${id}`, { method: "PATCH", body });
+      reload();
+    });
+  };
 
   if (error) return <p className="text-red-500">{error}</p>;
   if (!data) return <p className="animate-pulse">Loading...</p>;
@@ -58,6 +72,37 @@ function Bookings() {
           <p className="opacity-70">
             {b.date}, {b.slot} · {b.mentor?.name} · ৳{b.price}
           </p>
+          {["pending", "paid"].includes(b.status) && (
+            <details className="mt-2">
+              <summary className="cursor-pointer text-mint">
+                সমস্যা edit করো
+              </summary>
+              <form onSubmit={(e) => edit(e, b._id)} className="mt-2 space-y-2">
+                <input
+                  name="problem"
+                  defaultValue={b.problem}
+                  required
+                  minLength={10}
+                  className="w-full rounded-lg border border-gray-500/40 p-2"
+                />
+                <input
+                  name="tried"
+                  defaultValue={b.tried}
+                  required
+                  minLength={10}
+                  className="w-full rounded-lg border border-gray-500/40 p-2"
+                />
+                <button className="rounded-lg bg-primary px-4 py-2 text-white">
+                  Save
+                </button>
+              </form>
+            </details>
+          )}
+          {b.status === "cancelled" && (
+            <button onClick={() => remove(b._id)} className="mt-3 text-red-500">
+              Delete
+            </button>
+          )}
           {b.status === "pending" && (
             <div className="mt-3 flex gap-3">
               <button
