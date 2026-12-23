@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CodeBugFix - Mentor booking for stuck developers
 
-## Getting Started
+## Problem
+Beginners get answers to bugs but rarely learn which mistakes they repeat.
+Students book a mentor session and receive a "prescription": mistake, cause, fix and practice task.
 
-First, run the development server:
+## Roles
+- Student: book, pay, edit or cancel bookings, see prescriptions and mistake chart
+- Mentor: manage services, approve or decline sessions, write prescriptions
+- Admin: view users, change roles, block users, see all payments
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+Email and Google login, JWT, role based APIs, search, filter, sort, pagination,
+SSLCommerz sandbox payment with server validation, light and dark mode.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
+Next.js, Tailwind CSS, Express, MongoDB (Mongoose), Zod, SSLCommerz
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Live links
+- Client: https://codebugfixmaster-client-three.vercel.app
+- Server: https://codebugfixmaster-server.onrender.com/api/health
+- Client repo: https://github.com/MD-SABBIR-DEV/codebugfixmaster-client
+- Server repo: https://github.com/MD-SABBIR-DEV/codebugfixmaster-server
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Test logins
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@test.com | admin1234 |
+| Mentor | mentor@test.com | test1234 |
+| Student | rahim@test.com | test1234 |
 
-## Learn More
+## Where the token is stored
+The JWT is in an httpOnly cookie, so page scripts cannot read it.
+Next.js rewrites /api to the Express server, so the browser sees one origin.
 
-To learn more about Next.js, take a look at the following resources:
+## Design decision
+Double booking is blocked by a unique partial index on mentor, date and slot.
+A "check then save" approach can fail when two requests arrive together.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known limitations
+No automatic refund for declined sessions, and no SSLCommerz IPN listener.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The server may take about a minute to wake up (free hosting).
